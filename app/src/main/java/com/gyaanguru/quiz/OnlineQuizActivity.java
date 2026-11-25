@@ -100,8 +100,14 @@ public class OnlineQuizActivity extends AppCompatActivity {
                 loader.setVisibility(View.GONE);
                 btnStart.setEnabled(true);
 
-                if (fetched == null || fetched.isEmpty()) {
+                if (fetched == null) {
                     tvStatus.setText("❌ Internet nahi hai ya koi error hui. Offline quiz khelein.");
+                    return;
+                }
+                if (fetched.isEmpty()) {
+                    // The API answered fine but has too few questions for this
+                    // category/difficulty - not a connectivity problem.
+                    tvStatus.setText("Is category aur difficulty ke liye abhi questions available nahi hain. Koi aur choose karein.");
                     return;
                 }
 
@@ -133,7 +139,12 @@ public class OnlineQuizActivity extends AppCompatActivity {
             }
 
             JSONObject root = new JSONObject(sb.toString());
-            if (root.getInt("response_code") != 0) return null;
+            int responseCode = root.getInt("response_code");
+            // 1 = "no results": the API doesn't have enough questions for this
+            // category/difficulty. Return an empty list (not null) so the UI
+            // doesn't blame the user's internet connection for it.
+            if (responseCode == 1) return new ArrayList<>();
+            if (responseCode != 0) return null;
 
             JSONArray results = root.getJSONArray("results");
             List<Question> list = new ArrayList<>();
