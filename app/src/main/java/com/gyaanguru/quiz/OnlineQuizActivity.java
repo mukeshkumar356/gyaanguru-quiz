@@ -35,6 +35,12 @@ public class OnlineQuizActivity extends AppCompatActivity {
     };
     private static final String[] DIFFS = {"easy", "medium", "hard"};
 
+    // Sentinel returned by fetchQuestions (compared by identity) when Open Trivia DB
+    // rate-limits us (HTTP 429 / response_code 5: one request per 5s per IP). Without
+    // it, quickly re-tapping Start showed "Internet nahi hai" although the network is fine.
+    private static final List<Question> RATE_LIMITED =
+            Collections.unmodifiableList(new ArrayList<Question>());
+
     private Spinner spinnerCat, spinnerDiff;
     private Button btnStart;
     private ProgressBar loader;
@@ -104,6 +110,10 @@ public class OnlineQuizActivity extends AppCompatActivity {
                     tvStatus.setText("❌ Internet nahi hai ya koi error hui. Offline quiz khelein.");
                     return;
                 }
+                if (fetched == RATE_LIMITED) {
+                    tvStatus.setText("Bahut jaldi request ho gayi. Kuch second ruk kar dobara try karein.");
+                    return;
+                }
                 if (fetched.isEmpty()) {
                     // The API answered fine but has too few questions for this
                     // category/difficulty - not a connectivity problem.
@@ -129,6 +139,8 @@ public class OnlineQuizActivity extends AppCompatActivity {
             conn.setConnectTimeout(8000);
             conn.setReadTimeout(8000);
 
+            if (conn.getResponseCode() == 429) return RATE_LIMITED;
+
             // try-with-resources so the stream is closed even if a read or the
             // JSON parse below throws (previously reader.close() was skipped).
             StringBuilder sb = new StringBuilder();
@@ -144,6 +156,7 @@ public class OnlineQuizActivity extends AppCompatActivity {
             // category/difficulty. Return an empty list (not null) so the UI
             // doesn't blame the user's internet connection for it.
             if (responseCode == 1) return new ArrayList<>();
+            if (responseCode == 5) return RATE_LIMITED;
             if (responseCode != 0) return null;
 
             JSONArray results = root.getJSONArray("results");
