@@ -22,6 +22,7 @@ public class QuizActivity extends AppCompatActivity {
     private List<Question> questions;
     private int currentIndex = 0, score = 0;
     private boolean answered = false;
+    private boolean pausedByStop = false;
     private CountDownTimer timer;
     private final ArrayList<Integer> userAnswers = new ArrayList<>();
 
@@ -217,6 +218,30 @@ public class QuizActivity extends AppCompatActivity {
         intent.putStringArrayListExtra("optD", optD);
         startActivity(intent);
         finish();
+    }
+
+    // The 30s countdown must not keep running while the quiz is off-screen (phone
+    // call, Home button, app switcher): questions would silently time out, get
+    // recorded as unanswered, and the quiz would reach endQuiz() in the background,
+    // where startActivity() is blocked on Android 10+ - the score was saved but the
+    // user came back to a vanished quiz. Pause on stop, resume on start.
+    @Override protected void onStop() {
+        super.onStop();
+        pausedByStop = true;
+        if (timer != null) timer.cancel();
+        tvTimer.removeCallbacks(advanceToNextQuestion);
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        if (!pausedByStop) return;
+        pausedByStop = false;
+        if (answered) {
+            // Answer already revealed; just continue to the next question.
+            tvTimer.postDelayed(advanceToNextQuestion, 600);
+        } else {
+            startTimer(); // restart the current question's full 30s
+        }
     }
 
     @Override protected void onDestroy() {
