@@ -181,7 +181,7 @@ public class QuestionBank {
         q.add(new Question("IPL की शुरुआत किस वर्ष हुई?", new String[]{"2007","2008","2009","2010"}, 1, "खेल"));
         q.add(new Question("नीरज चोपड़ा ने ओलंपिक में किस खेल में स्वर्ण जीता?", new String[]{"100m दौड़","भाला फेंक","गोला फेंक","ऊंची कूद"}, 1, "खेल"));
         q.add(new Question("ICC T20 विश्व कप 2024 किसने जीता?", new String[]{"ऑस्ट्रेलिया","इंग्लैंड","भारत","वेस्ट इंडीज"}, 2, "खेल"));
-        q.add(new Question("Paris Olympics 2024 में भारत ने कुल कितने पदक जीते?", new String[]{"4","5","6","7"}, 3, "खेल"));
+        q.add(new Question("Paris Olympics 2024 में भारत ने कुल कितने पदक जीते?", new String[]{"4","5","6","7"}, 2, "खेल"));
         q.add(new Question("PV सिंधु ने 2016 रियो ओलंपिक में कौन सा पदक जीता?", new String[]{"स्वर्ण","रजत","कांस्य","कोई नहीं"}, 1, "खेल"));
         q.add(new Question("भारत ने 2011 विश्व कप फाइनल में किसे हराया?", new String[]{"पाकिस्तान","ऑस्ट्रेलिया","श्रीलंका","इंग्लैंड"}, 2, "खेल"));
         q.add(new Question("भारत ने हॉकी में आखिरी ओलंपिक स्वर्ण कब जीता?", new String[]{"1976","1980","1984","1988"}, 1, "खेल"));
@@ -423,7 +423,7 @@ public class QuestionBank {
         q.add(new Question("Tokyo Olympics 2020 - India won how many medals?", new String[]{"4","5","6","7"}, 3, "Sports [EN]"));
         q.add(new Question("Neeraj Chopra won Olympic Gold in?", new String[]{"100m Sprint","Javelin Throw","Shot Put","High Jump"}, 1, "Sports [EN]"));
         q.add(new Question("ICC T20 World Cup 2024 was won by?", new String[]{"Australia","England","India","West Indies"}, 2, "Sports [EN]"));
-        q.add(new Question("Paris Olympics 2024 - India won how many medals?", new String[]{"4","5","6","7"}, 3, "Sports [EN]"));
+        q.add(new Question("Paris Olympics 2024 - India won how many medals?", new String[]{"4","5","6","7"}, 2, "Sports [EN]"));
         q.add(new Question("PV Sindhu won which medal at 2016 Rio Olympics?", new String[]{"Gold","Silver","Bronze","None"}, 1, "Sports [EN]"));
         q.add(new Question("India won 2011 Cricket World Cup by defeating?", new String[]{"Pakistan","Australia","Sri Lanka","England"}, 2, "Sports [EN]"));
         q.add(new Question("IPL was started in which year?", new String[]{"2007","2008","2009","2010"}, 1, "Sports [EN]"));
