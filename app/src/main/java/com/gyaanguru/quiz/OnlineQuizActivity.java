@@ -121,6 +121,9 @@ public class OnlineQuizActivity extends AppCompatActivity {
                     return;
                 }
 
+                // Clear the "Questions fetch ho rahi hain..." text; otherwise it is
+                // still shown when the user comes back from the quiz via Back.
+                tvStatus.setText("");
                 pendingOnlineQuestions = fetched;
                 Intent intent = new Intent(this, QuizActivity.class);
                 intent.putExtra("category", "ONLINE:" + catName);
