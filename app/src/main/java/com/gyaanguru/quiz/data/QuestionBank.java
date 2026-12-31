@@ -42,7 +42,7 @@ public class QuestionBank {
         q.add(new Question("हड़प्पा सभ्यता की खोज किसने की?", new String[]{"जॉन मार्शल","दयाराम साहनी","आर.डी. बनर्जी","मार्टिमर व्हीलर"}, 1, "भारतीय इतिहास"));
         q.add(new Question("सम्राट अशोक किस वंश से थे?", new String[]{"मौर्य","गुप्त","कुषाण","पल्लव"}, 0, "भारतीय इतिहास"));
         q.add(new Question("भारत का अंतिम वायसराय कौन था?", new String[]{"लॉर्ड माउंटबेटन","लॉर्ड वेवेल","लॉर्ड लिनलिथगो","लॉर्ड इरविन"}, 0, "भारतीय इतिहास"));
-        q.add(new Question("सुभाष चंद्र बोस ने आजाद हिंद फौज की स्थापना कब की?", new String[]{"1940","1941","1942","1943"}, 2, "भारतीय इतिहास"));
+        q.add(new Question("सुभाष चंद्र बोस ने आजाद हिंद फौज (INA) का नेतृत्व कब संभाला?", new String[]{"1940","1941","1942","1943"}, 3, "भारतीय इतिहास"));
         q.add(new Question("बक्सर का युद्ध कब हुआ था?", new String[]{"1760","1762","1764","1766"}, 2, "भारतीय इतिहास"));
         q.add(new Question("लाल-बाल-पाल में 'लाल' किसे कहा जाता था?", new String[]{"लाला लाजपत राय","लाल बहादुर शास्त्री","लाला हरदयाल","भगत सिंह"}, 0, "भारतीय इतिहास"));
         q.add(new Question("साइमन कमीशन भारत कब आया?", new String[]{"1925","1927","1928","1930"}, 2, "भारतीय इतिहास"));
@@ -304,7 +304,7 @@ public class QuestionBank {
         q.add(new Question("Who built the Taj Mahal?", new String[]{"Akbar","Jahangir","Shah Jahan","Aurangzeb"}, 2, "History [EN]"));
         q.add(new Question("Which dynasty did Emperor Ashoka belong to?", new String[]{"Maurya","Gupta","Kushana","Pallava"}, 0, "History [EN]"));
         q.add(new Question("Who was the last Viceroy of India?", new String[]{"Lord Mountbatten","Lord Wavell","Lord Linlithgow","Lord Irwin"}, 0, "History [EN]"));
-        q.add(new Question("When did Subhash Chandra Bose form the INA?", new String[]{"1940","1941","1942","1943"}, 2, "History [EN]"));
+        q.add(new Question("In which year did Subhash Chandra Bose take over leadership of the INA?", new String[]{"1940","1941","1942","1943"}, 3, "History [EN]"));
         q.add(new Question("Who is called the 'Napoleon of India'?", new String[]{"Ashoka","Chandragupta Maurya","Samudragupta","Chandragupta II"}, 2, "History [EN]"));
         q.add(new Question("'Swaraj is my birthright' was said by whom?", new String[]{"Mahatma Gandhi","Bal Gangadhar Tilak","Lala Lajpat Rai","Subhash Chandra Bose"}, 1, "History [EN]"));
         q.add(new Question("The East India Company was established in which year?", new String[]{"1588","1600","1612","1625"}, 1, "History [EN]"));
